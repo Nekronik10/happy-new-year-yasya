@@ -1,0 +1,35 @@
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{background:#1b0f33;overflow-x:hidden}
+body{position:relative;min-height:100vh;color:#fff3ee;font:500 1.25rem/1.6 'Cormorant Garamond',serif;text-align:center;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:-50px;z-index:-1;background:linear-gradient(#1b0f33,#4a1d4f 50%,#1b0f33)}
+.screen{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2.5rem;padding:1.5rem;background:radial-gradient(circle closest-side,#ff7aa833,transparent)}
+h1{font:400 clamp(2.6rem,10vw,5.5rem)/1.15 'Marck Script',cursive;color:#ffd9a0;text-shadow:0 0 30px #ff7aa899}
+#timer{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(.4rem,2.5vw,1.5rem);width:min(100%,640px)}
+#timer div{padding:1rem .2rem;border:1px solid #ffd9a055;border-radius:24px;background:#ffffff10}
+#timer b{display:block;font:400 clamp(2.2rem,10vw,5rem) 'Marck Script',cursive;color:#fff}
+#timer span{color:#ffb3c9;font-size:clamp(.9rem,3.5vw,1.25rem)}
+p{font-style:italic;font-size:1.5rem}
+p::after{content:'❤';display:block;font-size:3rem;color:#ff5c8a;text-shadow:0 0 30px #ff5c8a;animation:beat 1.2s infinite}
+@keyframes beat{15%{transform:scale(1.25)}30%{transform:scale(1)}}
+#hello h1{animation:pop 1.2s ease-out}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.snow{position:fixed;top:-20px;pointer-events:none;opacity:.6;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh)}}
+
+@media(max-width:650px){
+  body{font-size:1.15rem}
+  .screen{min-height:100svh;gap:1.8rem;padding:1.5rem .8rem}
+  h1{font-size:clamp(2.2rem,11vw,3.5rem)}
+  #timer{grid-template-columns:repeat(2,1fr);gap:.8rem;width:min(100%,320px)}
+  #timer div{padding:.8rem .2rem;border-radius:20px}
+  #timer b{font-size:3.2rem}
+  #timer span{font-size:1.1rem}
+  p{font-size:1.25rem}
+  p::after{font-size:2.5rem}
+}
+
+html,body{width:100%;max-width:100%;overflow-x:hidden;overscroll-behavior-x:none}
+html,body{overflow-x:clip}
+body{touch-action:pan-y pinch-zoom}
+img{max-width:100%}
